@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Starting Soon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:#fff}
+/* Fixed 1920x1080 canvas, scaled to fit the source */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;
+  transform:translate(-50%,-50%) scale(var(--s,1));
+  background:radial-gradient(ellipse 1500px 800px at 50% 112%,#c2571a 0%,#6b2463 38%,#24103f 68%,#0d0720 100%)}
+/* Slow sunrise glow: gentle motion encodes cleanly at stream bitrates */
+.glow{position:absolute;left:360px;top:620px;width:1200px;height:900px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,196,74,.42),transparent);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55;transform:scale(1.08)}}
+/* Everything readable sits inside the title-safe area (96px sides, 54px top/bottom) */
+.bug{position:absolute;left:96px;top:54px;display:flex;align-items:center;gap:22px;font-size:38px;font-weight:800;letter-spacing:3px}
+.bug img{height:110px;width:auto}
+.bug small{display:block;font-size:24px;font-weight:700;letter-spacing:7px;color:#ffc44a}
+.tag{position:absolute;right:96px;top:76px;padding:16px 30px;background:#ffc44a;color:#1a0b30;
+  font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;border-radius:8px}
+.hero{position:absolute;left:96px;right:96px;top:250px;text-align:center}
+.live{font-size:32px;font-weight:800;letter-spacing:12px;color:#ffc44a;text-transform:uppercase}
+h1{margin-top:20px;font-size:136px;line-height:1.08;font-weight:900;text-shadow:0 6px 28px rgba(0,0,0,.5)}
+p{margin-top:22px;font-size:42px;font-weight:600}
+.side{margin:52px auto 0;display:table;min-width:460px;padding:20px 52px;border:4px solid #ffc44a;border-radius:16px;background:rgba(10,5,24,.78)}
+.side[hidden]{display:none}
+#timer{display:block;font-size:104px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.follow{position:absolute;left:96px;right:96px;bottom:54px;display:flex;justify-content:center;align-items:center;gap:44px;
+  padding:24px;border-radius:12px;background:rgba(10,5,24,.82);border-top:5px solid #ffc44a;font-size:32px;font-weight:700}
+.follow b{color:#ffc44a;letter-spacing:3px;text-transform:uppercase}
+.newyear{position:absolute;left:0;right:0;bottom:200px;text-align:center;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.newyear small{display:block;margin-bottom:8px;font-size:26px;letter-spacing:8px;text-transform:uppercase;color:#ffc44a}
+.follow span{display:flex;align-items:center;gap:14px}
+.follow svg{width:40px;height:40px;flex:none}
+.newyear{bottom:215px;font-size:92px}
+.newyear small{font-size:32px;margin-bottom:14px}
+#timer{display:none!important}
+/* Restrained festive styling: thin gold frame, soft sparks, ruled greeting */
+.frame{position:absolute;inset:28px;border:2px solid rgba(255,196,74,.45)}
+.spark{position:absolute;width:18px;height:18px;background:#ffd98a;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:glint 6s ease-in-out infinite;opacity:.15}
+@keyframes glint{50%{opacity:.8}}
+.greet{position:absolute;left:0;right:0;top:600px;display:flex;justify-content:center;align-items:center;gap:32px;font-size:34px;font-weight:600;letter-spacing:8px;text-transform:uppercase;color:#ffe2a6}
+.greet::before,.greet::after{content:"";width:150px;height:2px;background:#ffc44a}
+
+/* Enhancements */
+.bug{animation:in .9s both}.tag{animation:in .9s .15s both}
+.hero .live{animation:in .9s .3s both}
+h1{background:linear-gradient(100deg,#fff 35%,#ffd98a 45%,#ffc44a 50%,#fff 62%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));animation:in .9s .45s both,shine 8s 2s ease-in-out infinite}
+.hero p{animation:in .9s .6s both}
+@keyframes in{from{opacity:0;translate:0 34px}}
+@keyframes shine{0%{background-position:100% 0}35%,100%{background-position:0 0}}
+.greet span{min-width:980px;text-align:center;transition:opacity .6s}
+#nyTime{display:flex;justify-content:center;gap:22px}
+#nyTime i{font-style:normal;min-width:190px;padding:10px 18px 12px;border-radius:16px;background:rgba(10,5,24,.8);border-bottom:5px solid #ffc44a;font-size:80px;line-height:1.1}
+#nyTime em{display:block;font-style:normal;font-size:20px;letter-spacing:5px;text-transform:uppercase;color:#ffc44a}
+.follow{gap:36px;padding:18px 24px;white-space:nowrap}
+.follow small{display:block;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#ffc44a}
+.follow span{font-size:23px}
+.ember{position:absolute;bottom:-10px;width:7px;height:7px;border-radius:50%;background:#ffd98a;box-shadow:0 0 10px 3px rgba(255,196,74,.7);animation:float linear infinite}
+@keyframes float{from{opacity:0}15%{opacity:.8}to{opacity:0;transform:translate(60px,-900px)}}
+</style></head>
+<body>
+<div id="stage">
+  <div class="glow"></div>
+  <div class="frame"></div>
+  <div class="spark" style="left:210px;top:330px;animation-delay:-0s"></div>
+  <div class="spark" style="left:1680px;top:290px;animation-delay:-1s"></div>
+  <div class="spark" style="left:300px;top:720px;animation-delay:-2s"></div>
+  <div class="spark" style="left:1610px;top:690px;animation-delay:-3s"></div>
+  <div class="spark" style="left:620px;top:190px;animation-delay:-4s"></div>
+  <div class="spark" style="left:1290px;top:200px;animation-delay:-5s"></div>
+  <div class="spark" style="left:150px;top:560px;animation-delay:-6s"></div>
+  <div class="spark" style="left:1770px;top:520px;animation-delay:-7s"></div>
+  <div class="bug"><img src="villakazi-logo.png" alt="Villakazi logo"><div>VILLAKAZI<small>ROVER SCOUTS</small></div></div>
+  <div class="tag">End-year celebration</div>
+  <div class="hero">
+    <div class="live">Starting soon</div>
+    <h1>Crossing over together</h1>
+    <p>Please take your seats. We go live shortly.</p>
+    <span id="timer" hidden></span>
+  </div>
+  <div class="greet"><span id="greetText">Season’s Greetings</span></div>
+  <div class="newyear"><small id="nyLabel">Countdown to 2027</small><span id="nyTime"></span></div>
+  <div class="follow"><b>Follow us</b><span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" class="bi bi-tiktok" viewBox="0 0 16 16"> <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/> </svg><div><small>TikTok</small>Villakazi Scouts</div></span><span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"> <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/> </svg><div><small>Instagram</small>Villakazi Rover Scouts</div></span><span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16"> <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/> </svg><div><small>YouTube</small>Villakazi Jasiri Scouts</div></span><span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16"> <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/> </svg><div><small>Facebook</small>Villakazi Rover Scouts</div></span></div>
+</div>
+<script>
+  const fit = () => document.getElementById('stage').style.setProperty('--s', Math.min(innerWidth/1920, innerHeight/1080));
+  addEventListener('resize', fit); fit();
+  // New Year countdown: midnight in Kenya (UTC+3), whatever the PC's time zone
+  const newYear = Date.parse('2027-01-01T00:00:00+03:00');
+  function tick() {
+    const t = Math.ceil((newYear - Date.now()) / 1000), two = n => String(n).padStart(2,'0');
+    document.getElementById('nyLabel').textContent = t > 0 ? 'Countdown to 2027' : 'We made it';
+    const box = (v, u) => `<i>${two(v)}<em>${u}</em></i>`;
+    document.getElementById('nyTime').innerHTML = t > 0
+      ? box(Math.floor(t/86400),'days') + box(Math.floor(t/3600)%24,'hours') + box(Math.floor(t/60)%60,'minutes') + box(t%60,'seconds')
+      : 'Happy New Year 2027!';
+  }
+  tick(); setInterval(tick, 250);
+  // Rotating message: edit these lines
+  const messages = ['Season’s Greetings', 'Our motto: Service and Progress', 'Recruitment ongoing: join us'];
+  let m = 0;
+  setInterval(() => {
+    const el = document.getElementById('greetText');
+    el.style.opacity = 0;
+    setTimeout(() => { el.textContent = messages[++m % messages.length]; el.style.opacity = 1; }, 600);
+  }, 6000);
+  // Rising embers
+  for (let n = 0; n < 24; n++) {
+    const e = document.createElement('div');
+    e.className = 'ember';
+    e.style.left = Math.random() * 1900 + 'px';
+    e.style.animationDuration = 9 + Math.random() * 9 + 's';
+    e.style.animationDelay = -Math.random() * 18 + 's';
+    document.querySelector('.glow').after(e);
+  }
+</script>
+<script src="../config.js"></script><script src="../assets/app.js"></script>
+</body></html>
